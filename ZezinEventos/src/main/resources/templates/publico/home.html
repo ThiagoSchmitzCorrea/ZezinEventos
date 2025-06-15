@@ -1,25 +1,58 @@
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{template}">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
 <head>
     <title>Home</title>
 </head>
 <body>
 <main layout:fragment="conteudo">
-    <h1>Bem-vindo ao Zezin Eventos +</h1>
-    <p>Plataforma para criar, divulgar e se inscrever em eventos incríveis.</p>
+    <section class="home-header">
+        <h1 class="home-title">Bem-vindo ao Zezin Eventos +</h1>
+        <p class="home-subtitle">Plataforma para criar, divulgar e se inscrever em eventos incríveis.</p>
+    </section>
+    <section class="eventos-section">
+        <h2 class="eventos-title">🔥 Eventos Populares</h2>
+        <div class="eventos-grid">
+            <div class="evento-card">
+                <div class="evento-foto" style="background-color: #b199f0;"></div>
+                <div class="evento-info">
+                    <h3>Curso de Web</h3>
+                    <p>Aprenda a construir sites modernos</p>
+                </div>
+            </div>
 
-    <hr>
+            <div class="evento-card">
+                <div class="evento-foto" style="background-color: #a78bfa;"></div>
+                <div class="evento-info">
+                    <h3>Feira de Tecnologia</h3>
+                    <p>O futuro está aqui</p>
+                </div>
+            </div>
 
-    <h2>Eventos Populares</h2>
-    <ul>
-        <li>Curso de Web</li>
-        <li>Feira de Tecnologia</li>
-        <li>Oficina de IA</li>
-        <li>Palestra sobre Startups</li>
-        <li>Festival Cultural</li>
-    </ul>
+            <div class="evento-card">
+                <div class="evento-foto" style="background-color: #c084fc;"></div>
+                <div class="evento-info">
+                    <h3>Oficina de IA</h3>
+                    <p>Inteligência artificial na prática</p>
+                </div>
+            </div>
+
+            <div class="evento-card">
+                <div class="evento-foto" style="background-color: #d8b4fe;"></div>
+                <div class="evento-info">
+                    <h3>Palestra sobre Startups</h3>
+                    <p>Inovação e empreendedorismo</p>
+                </div>
+            </div>
+
+            <div class="evento-card">
+                <div class="evento-foto" style="background-color: #ddd6fe;"></div>
+                <div class="evento-info">
+                    <h3>Festival Cultural</h3>
+                    <p>Música, dança e comida</p>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 </body>
 </html>

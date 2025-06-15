@@ -7,14 +7,79 @@
 </head>
 <body>
 <main layout:fragment="conteudo">
-    <h1>Todos os Eventos</h1>
-    <p>Aqui você encontra todos os eventos disponíveis na plataforma.</p>
+    <h1 class="eventos-title">Todos os Eventos</h1>
+    <p class="eventos-subtitle">Aqui você encontra todos os eventos disponíveis na plataforma.</p>
 
-    <ul>
-        <li>Evento 1 - Local - Data</li>
-        <li>Evento 2 - Local - Data</li>
-        <li>Evento 3 - Local - Data</li>
-    </ul>
+    <div class="search-bar-container">
+        <input type="text" placeholder="Buscar eventos..." class="search-bar" />
+    </div>
+
+    <div class="todos-eventos-grid" id="eventosGrid">
+        <div class="evento-mini-card" style="border-color: #a78bfa;">Workshop de IA</div>
+        <div class="evento-mini-card" style="border-color: #c084fc;">Palestra de Saúde</div>
+        <div class="evento-mini-card" style="border-color: #d946ef;">Oficina de Robótica</div>
+        <div class="evento-mini-card" style="border-color: #e879f9;">Ciclo de Debates</div>
+        <div class="evento-mini-card" style="border-color: #8b5cf6;">Feira de Negócios</div>
+        <div class="evento-mini-card" style="border-color: #4f46e5;">Aula Show de Física</div>
+        <div class="evento-mini-card" style="border-color: #7c3aed;">Bazar Solidário</div>
+        <div class="evento-mini-card" style="border-color: #6d28d9;">Cine Debate</div>
+        <div class="evento-mini-card" style="border-color: #5b21b6;">Mostra Científica</div>
+        <div class="evento-mini-card" style="border-color: #9333ea;">Palestra de Finanças</div>
+        <div class="evento-mini-card" style="border-color: #a855f7;">Festival Gastronômico</div>
+        <div class="evento-mini-card" style="border-color: #c084fc;">Semana do Livro</div>
+        <div class="evento-mini-card" style="border-color: #d8b4fe;">Hackathon Social</div>
+        <div class="evento-mini-card" style="border-color: #e0d7fa;">Aula de Yoga</div>
+        <div class="evento-mini-card" style="border-color: #f5d0fe;">Roda de Conversa</div>
+        <div class="evento-mini-card" style="border-color: #f0abfc;">Feira do Empreendedor</div>
+        <div class="evento-mini-card" style="border-color: #d946ef;">Exposição de Arte</div>
+        <div class="evento-mini-card" style="border-color: #e879f9;">Maratona Acadêmica</div>
+        <div class="evento-mini-card" style="border-color: #c026d3;">Concurso de Fotografia</div>
+        <div class="evento-mini-card" style="border-color: #9333ea;">Encontro de Engenharia</div>
+        <div class="evento-mini-card" style="border-color: #5b21b6;">Treinamento de Liderança</div>
+        <div class="evento-mini-card" style="border-color: #7e22ce;">Feira Agroecológica</div>
+        <div class="evento-mini-card" style="border-color: #6b21a8;">Mesa de Estudos</div>
+        <div class="evento-mini-card" style="border-color: #581c87;">Workshop de Startups</div>
+        <div class="evento-mini-card" style="border-color: #3b0764;">Encontro de Pesquisa</div>
+        <div class="evento-mini-card" style="border-color: #5a2db3;">Aula de Fotografia</div>
+        <div class="evento-mini-card" style="border-color: #8b5cf6;">Semana Acadêmica</div>
+        <div class="evento-mini-card" style="border-color: #a78bfa;">Seminário de Biologia</div>
+        <div class="evento-mini-card" style="border-color: #d946ef;">Café com Ciência</div>
+        <div class="evento-mini-card" style="border-color: #f0abfc;">Mentorias e Carreiras</div>
+        <div class="evento-mini-card" style="border-color: #c084fc;">Encontro de Jovens Cientistas</div>
+        <div class="evento-mini-card" style="border-color: #6d28d9;">Apresentação Musical</div>
+        <div class="evento-mini-card hidden" style="border-color: #f5d0fe;">Feira de Sustentabilidade</div>
+        <div class="evento-mini-card hidden" style="border-color: #e0d7fa;">Show de Inovação</div>
+        <div class="evento-mini-card hidden" style="border-color: #a855f7;">Oficina de Empatia</div>
+        <div class="evento-mini-card hidden" style="border-color: #5b21b6;">Palestra de Ética</div>
+        <div class="evento-mini-card hidden" style="border-color: #9333ea;">MiniCurso de Economia</div>
+        <div class="evento-mini-card hidden" style="border-color: #d946ef;">Oficina Maker</div>
+        <div class="evento-mini-card hidden" style="border-color: #e879f9;">Bate-Papo Científico</div>
+        <div class="evento-mini-card hidden" style="border-color: #7c3aed;">Feira de Livros Usados</div>
+    </div>
+
+    <div class="load-more-container">
+        <button class="load-more-btn" onclick="mostrarMaisEventos()">&#x25BC;</button>
+    </div>
 </main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        let currentIndex = 32;
+
+        document.querySelector('.load-more-btn').addEventListener('click', () => {
+            const cards = document.querySelectorAll('.evento-mini-card.hidden');
+            let count = 0;
+
+            for (let i = 0; i < cards.length && count < 32; i++) {
+                cards[i].classList.remove('hidden');
+                count++;
+            }
+
+            if (document.querySelectorAll('.evento-mini-card.hidden').length === 0) {
+                document.querySelector('.load-more-container').style.display = 'none';
+            }
+        });
+    });
+</script>
 </body>
 </html>
