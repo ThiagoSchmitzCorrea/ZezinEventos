@@ -4,9 +4,30 @@
     <nav class="nav-wrapper">
         <a href="/" class="nav-link">Home</a>
         <a href="/eventos" class="nav-link">Eventos</a>
+
+        <span th:if="${#authorization.expression('hasAuthority(''COMUM'')')}">
+            <a href="/usuario/ingressos" class="nav-link">Meus Ingressos</a>
+        </span>
+
+        <span th:if="${#authorization.expression('hasAuthority(''ORGANIZADOR'')')}">
+            <a href="/organizador/eventos" class="nav-link">Meus Eventos</a>
+        </span>
+
+        <span th:if="${#authorization.expression('hasAuthority(''ADMIN'')')}">
+            <a href="/admin/dashboard" class="nav-link">Dashboard</a>
+            <a href="/admin/eventos" class="nav-link">Todos Eventos</a>
+            <a href="/admin/organizadores" class="nav-link">Organizadores</a>
+            <a href="/admin/usuarios" class="nav-link">Usuários</a>
+        </span>
     </nav>
 
     <div>
-        <a href="/login" class="login-button">Login</a>
+        <a th:if="${not #authorization.expression('isAuthenticated()')}" href="/login" class="login-button">Login</a>
+
+        <a th:if="${#authorization.expression('hasAuthority(''COMUM'')')}" href="/usuario/perfilComum" class="login-button">Perfil</a>
+
+        <a th:if="${#authorization.expression('hasAuthority(''ORGANIZADOR'')')}" href="/perfilOrg" class="login-button">Perfil</a>
+
+        <a th:if="${#authorization.expression('hasAuthority(''ADMIN'')')}" href="/logout" class="login-button">Logout</a>
     </div>
 </header>

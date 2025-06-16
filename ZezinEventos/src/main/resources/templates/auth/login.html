@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
 <head>
     <title>Login</title>
 </head>
@@ -12,12 +15,12 @@
         <form method="post" action="/login" class="auth-form">
             <div class="form-group">
                 <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                <input type="email" id="email" name="username" required placeholder="seu@email.com">
             </div>
 
             <div class="form-group">
                 <label for="senha">Senha</label>
-                <input type="password" id="senha" name="senha" required placeholder="********">
+                <input type="password" id="senha" name="password" required placeholder="********">
             </div>
 
             <button type="submit" class="auth-button">Entrar</button>

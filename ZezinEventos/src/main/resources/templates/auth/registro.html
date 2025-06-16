@@ -13,20 +13,33 @@
                 <label for="nome">Nome completo</label>
                 <input type="text" id="nome" name="nome" required />
             </div>
+
             <div class="form-group">
                 <label for="email">E-mail</label>
                 <input type="email" id="email" name="email" required />
             </div>
+
             <div class="form-group">
                 <label for="senha">Senha</label>
                 <input type="password" id="senha" name="senha" required />
             </div>
+
             <div class="form-group">
                 <label for="confirmarSenha">Confirmar senha</label>
                 <input type="password" id="confirmarSenha" name="confirmarSenha" required />
             </div>
+
+            <div class="form-group">
+                <label for="tipo">Tipo de Conta</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="COMUM">Usuário Comum</option>
+                    <option value="ORGANIZADOR">Organizador</option>
+                </select>
+            </div>
+
             <button type="submit" class="auth-button">Registrar</button>
         </form>
+
         <p class="auth-footer-text">
             Já tem uma conta?
             <a href="/login" class="auth-link">Fazer login</a>
