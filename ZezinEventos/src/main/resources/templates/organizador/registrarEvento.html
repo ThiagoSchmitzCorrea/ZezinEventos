@@ -1,10 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Registrar Evento</title>
+    <link rel="stylesheet" th:href="@{/css/organizador.css}">
 </head>
 <body>
+<main layout:fragment="conteudo">
+    <div class="auth-container container-evento">
+        <h1 class="auth-title">Registrar Evento</h1>
+        <p class="auth-subtitle">Preencha os dados do evento e os tipos de ingresso.</p>
 
+        <form th:action="@{/organizador/registrar}" method="post" class="auth-form">
+            <div class="form-group">
+                <label for="nome">Nome do Evento</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subtitulo">Subtítulo</label>
+                <input type="text" id="subtitulo" name="subtitulo">
+            </div>
+
+            <div class="form-group">
+                <label for="tipo">Tipo de Evento</label>
+                <input type="text" id="tipo" name="tipo" placeholder="Ex: Show, Workshop, Festa..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" name="descricao" rows="4" class="textarea-mensagem" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="dataHora">Data e Hora</label>
+                <input type="datetime-local" id="dataHora" name="dataHora" required>
+            </div>
+
+            <div class="form-group">
+                <label for="local">Local do Evento</label>
+                <input type="text" id="local" name="local" required>
+            </div>
+
+            <hr class="separador">
+
+            <h3 class="auth-subtitle">Tipos de Ingresso</h3>
+            <div id="ingressos-container">
+                <div class="form-group bloco-ingresso">
+                    <label>Nome do Ingresso</label>
+                    <input type="text" name="nomes[]" required>
+
+                    <label>Preço (R$)</label>
+                    <input type="number" name="precos[]" step="0.01" required>
+
+                    <label>Quantidade Disponível</label>
+                    <input type="number" name="quantidades[]" required>
+                </div>
+            </div>
+
+            <button type="button" class="auth-button add-button" onclick="adicionarIngresso()">+ Adicionar Outro Ingresso</button>
+
+            <button type="submit" class="auth-button">Cadastrar Evento</button>
+        </form>
+    </div>
+
+    <script>
+        function adicionarIngresso() {
+            const container = document.getElementById('ingressos-container');
+            const div = document.createElement('div');
+            div.className = 'form-group bloco-ingresso';
+            div.innerHTML = `
+                <label>Nome do Ingresso</label>
+                <input type="text" name="nomes[]" required>
+
+                <label>Preço (R$)</label>
+                <input type="number" name="precos[]" step="0.01" required>
+
+                <label>Quantidade Disponível</label>
+                <input type="number" name="quantidades[]" required>
+
+                <hr class="separador">
+            `;
+            container.appendChild(div);
+        }
+    </script>
+</main>
 </body>
 </html>

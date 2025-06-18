@@ -409,3 +409,52 @@ main {
     color: var(--roxo-principal);
     text-align: center;
 }
+
+.mensagem-sucesso {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: green;
+    background-color: #ecfdf5;
+    padding: 0.75rem 1rem;
+    border: 1px solid #34d399;
+    border-radius: 8px;
+    text-align: center;
+    transition: opacity 0.5s ease;
+}
+
+.container-evento {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.bloco-ingresso {
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 1rem;
+    background-color: #f9fafb;
+    margin-bottom: 1.5rem;
+}
+
+.add-button {
+    background-color: var(--roxo-principal, #6836c5);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+.add-button:hover {
+    background-color: #5a2db3;
+}
+
+.separador {
+    margin: 1.5rem 0;
+    border: none;
+    border-top: 1px solid #ccc;
+}

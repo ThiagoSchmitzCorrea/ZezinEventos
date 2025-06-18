@@ -1,10 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Meus Eventos</title>
 </head>
 <body>
+<main layout:fragment="conteudo">
+    <h1 class="page-title">Meus Eventos</h1>
 
+    <div class="auth-container">
+        <div th:if="${!aprovado}">
+            <p class="auth-subtitle" style="text-align: center;">Esperando aprovação do admin.</p>
+        </div>
+
+        <div th:if="${aprovado}">
+            <div style="text-align: right; margin-bottom: 2rem;">
+                <a href="/organizador/registrarEvento" class="auth-button" style="max-width: 300px;">+ Novo Evento</a>
+            </div>
+            <div th:if="${#lists.isEmpty(eventos)}">
+                <p class="auth-subtitle" style="text-align: center;">Você ainda não cadastrou nenhum evento.</p>
+            </div>
+
+            <table th:if="${not #lists.isEmpty(eventos)}" class="styled-table">
+                <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Data/Hora</th>
+                    <th>Local</th>
+                    <th>Tipo</th>
+                    <th>Cancelado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="evento : ${eventos}">
+                    <td th:text="${evento.nome}">Evento</td>
+                    <td th:text="${#temporals.format(evento.dataHora, 'dd/MM/yyyy HH:mm')}">Data</td>
+                    <td th:text="${evento.local}">Local</td>
+                    <td th:text="${evento.tipo}">Tipo</td>
+                    <td th:text="${evento.cancelado ? 'Sim' : 'Não'}">Status</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
 </body>
 </html>

@@ -6,11 +6,11 @@
         <a href="/eventos" class="nav-link">Eventos</a>
 
         <span th:if="${#authorization.expression('hasAuthority(''COMUM'')')}">
-            <a href="/usuario/ingressos" class="nav-link">Meus Ingressos</a>
+            <a href="/usuario/meusIngressos" class="nav-link">Meus Ingressos</a>
         </span>
 
         <span th:if="${#authorization.expression('hasAuthority(''ORGANIZADOR'')')}">
-            <a href="/organizador/eventos" class="nav-link">Meus Eventos</a>
+            <a href="/organizador/meusEventos" class="nav-link">Meus Eventos</a>
         </span>
 
         <span th:if="${#authorization.expression('hasAuthority(''ADMIN'')')}">

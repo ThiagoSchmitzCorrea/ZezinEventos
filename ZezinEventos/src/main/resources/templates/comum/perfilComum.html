@@ -9,7 +9,7 @@
         <h1 class="auth-title">Meu Perfil</h1>
         <p class="auth-subtitle">Altere suas informações de conta.</p>
 
-        <form th:action="@{/usuario/perfil}" method="post" class="auth-form">
+        <form th:action="@{/usuario/perfilComum}" method="post" class="auth-form">
             <div class="form-group">
                 <label for="nome">Nome</label>
                 <input type="text" id="nome" name="nome" th:value="${usuario.nome}" required>
@@ -27,11 +27,33 @@
 
             <button type="submit" class="auth-button">Salvar Alterações</button>
         </form>
+        <div th:if="${mensagem}" id="mensagemSaldo" class="mensagem-sucesso" th:text="${mensagem}"></div>
+
+        <div th:if="${usuario.carteira != null}" class="auth-form" style="margin-top: 1rem;">
+            <div class="form-group">
+                <label for="saldo">Saldo Atual</label>
+                <input type="text" id="saldo" th:value="'R$ ' + ${usuario.carteira.saldo}" disabled>
+            </div>
+
+            <form th:action="@{/carteira/adicionar}" method="post" class="form-group" style="margin-top: 1rem;">
+                <label for="valor">Adicionar Saldo</label>
+                <input type="number" id="valor" name="valor" min="0.01" step="0.01" placeholder="Valor em reais" required>
+                <button type="submit" class="auth-button" style="margin-top: 1rem;">Adicionar</button>
+            </form>
+        </div>
 
         <form th:action="@{/logout}" method="post" style="margin-top: 1.5rem;">
             <button type="submit" class="auth-button" style="background-color: #dc2626;">Sair da Conta</button>
         </form>
     </div>
 </main>
+<script>
+    setTimeout(function () {
+        const msg = document.getElementById("mensagemSaldo");
+        if (msg) {
+            msg.style.display = "none";
+        }
+    }, 3000);
+</script>
 </body>
 </html>
