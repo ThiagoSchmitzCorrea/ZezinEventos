@@ -12,43 +12,11 @@
     <section class="eventos-section">
         <h2 class="eventos-title">🔥 Eventos Populares</h2>
         <div class="eventos-grid">
-            <div class="evento-card">
+            <div class="evento-card" th:each="evento : ${eventosPopulares}">
                 <div class="evento-foto" style="background-color: #b199f0;"></div>
                 <div class="evento-info">
-                    <h3>Curso de Web</h3>
-                    <p>Aprenda a construir sites modernos</p>
-                </div>
-            </div>
-
-            <div class="evento-card">
-                <div class="evento-foto" style="background-color: #a78bfa;"></div>
-                <div class="evento-info">
-                    <h3>Feira de Tecnologia</h3>
-                    <p>O futuro está aqui</p>
-                </div>
-            </div>
-
-            <div class="evento-card">
-                <div class="evento-foto" style="background-color: #c084fc;"></div>
-                <div class="evento-info">
-                    <h3>Oficina de IA</h3>
-                    <p>Inteligência artificial na prática</p>
-                </div>
-            </div>
-
-            <div class="evento-card">
-                <div class="evento-foto" style="background-color: #d8b4fe;"></div>
-                <div class="evento-info">
-                    <h3>Palestra sobre Startups</h3>
-                    <p>Inovação e empreendedorismo</p>
-                </div>
-            </div>
-
-            <div class="evento-card">
-                <div class="evento-foto" style="background-color: #ddd6fe;"></div>
-                <div class="evento-info">
-                    <h3>Festival Cultural</h3>
-                    <p>Música, dança e comida</p>
+                    <h3 th:text="${evento.nome}"></h3>
+                    <p th:text="${evento.subtitulo}"></p>
                 </div>
             </div>
         </div>
