@@ -1,9 +1,12 @@
 package br.vianna.zezineventos.controller.comum;
 
 import br.vianna.zezineventos.model.Carteira;
+import br.vianna.zezineventos.model.Compra;
 import br.vianna.zezineventos.model.Usuario;
 import br.vianna.zezineventos.model.repository.CarteiraRepository;
+import br.vianna.zezineventos.model.repository.CompraRepository;
 import br.vianna.zezineventos.model.repository.UsuarioRepository;
+import br.vianna.zezineventos.service.CompraService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
@@ -11,6 +14,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.List;
 
 @Controller
 @RequestMapping("/usuario")
@@ -25,11 +29,16 @@ public class UsuarioController {
     @Autowired
     private BCryptPasswordEncoder passwordEncoder;
 
+    @Autowired
+    private CompraService compraService;
+
     @GetMapping("/perfilComum")
     public String perfil(Model model, Principal principal) {
         Usuario usuario = usuarioRepository.findByEmail(principal.getName());
 
-        if (usuario.getTipo() != null && usuario.getTipo().name().equals("COMUM") && usuario.getCarteira() == null) {
+        if (usuario.getTipo() != null
+                && usuario.getTipo().name().equals("COMUM")
+                && usuario.getCarteira() == null) {
             Carteira nova = new Carteira(usuario);
             usuario.setCarteira(nova);
             usuarioRepository.save(usuario);
@@ -55,5 +64,28 @@ public class UsuarioController {
 
         usuarioRepository.save(usuario);
         return "redirect:/usuario/perfilComum?sucesso";
+    }
+    @GetMapping("/meusIngressos")
+    public String meusIngressos(Model model, Principal principal) {
+        String email = principal.getName();
+        List<Compra> minhasIngressos = compraService.findByUsuarioEmail(email);
+        model.addAttribute("minhasIngressos", minhasIngressos);
+        return "comum/meusIngressos";
+    }
+
+    @PostMapping("/meusIngressos/cancelar")
+    public String cancelarIngresso(@RequestParam Long compraId, Principal principal) {
+        String email = principal.getName();
+        compraService.cancelarCompra(compraId, email);
+        return "redirect:/usuario/meusIngressos";
+    }
+
+    @PostMapping("/inscricao")
+    public String comprarIngresso(@RequestParam Long ingressoId,
+                                  @RequestParam Integer quantidade,
+                                  Principal principal) {
+        String email = principal.getName();
+        compraService.registrarCompra(ingressoId, quantidade, email);
+        return "redirect:/usuario/meusIngressos";
     }
 }

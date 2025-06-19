@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
 <head>
     <title>Home</title>
 </head>
@@ -12,13 +15,17 @@
     <section class="eventos-section">
         <h2 class="eventos-title">🔥 Eventos Populares</h2>
         <div class="eventos-grid">
-            <div class="evento-card" th:each="evento : ${eventosPopulares}">
-                <div class="evento-foto" style="background-color: #b199f0;"></div>
-                <div class="evento-info">
-                    <h3 th:text="${evento.nome}"></h3>
-                    <p th:text="${evento.subtitulo}"></p>
+            <a th:each="evento : ${eventosPopulares}"
+               th:href="@{/eventos/{id}(id=${evento.id})}"
+               style="text-decoration:none; color:inherit;">
+                <div class="evento-card">
+                    <div class="evento-foto" style="background-color: #b199f0;"></div>
+                    <div class="evento-info">
+                        <h3 th:text="${evento.nome}">Nome do Evento</h3>
+                        <p th:text="${evento.subtitulo}">Subtítulo do evento</p>
+                    </div>
                 </div>
-            </div>
+            </a>
         </div>
     </section>
 </main>

@@ -458,3 +458,7 @@ main {
     border: none;
     border-top: 1px solid #ccc;
 }
+
+.cancelado {
+    background-color: #ffe5e5 !important;
+}

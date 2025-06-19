@@ -1,10 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:sec="https://www.thymeleaf.org/extras/spring-security" layout:decorate="~{template}">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="UTF-8"/>
+    <title th:text="'Detalhes — ' + ${evento.nome}">Detalhes do Evento</title>
 </head>
 <body>
-
+<main layout:fragment="conteudo">
+    <div class="container-evento">
+        <h1 class="page-title" th:text="${evento.nome}">Nome do Evento</h1>
+        <p><strong>Organizador:</strong>
+            <span th:text="${evento.organizador.nome}">Organizador</span>
+        </p>
+        <section class="bloco-ingresso">
+            <p><strong>Local:</strong> <span th:text="${evento.local}"/></p>
+            <p>
+                <strong>Data & Hora:</strong>
+                <span th:text="${#temporals.format(evento.dataHora, 'dd/MM/yyyy HH:mm')}"/>
+            </p>
+            <p><strong>Vagas totais:</strong>
+                <span th:text="${totalVagas}">0</span>
+            </p>
+            <p><strong>Vagas restantes:</strong>
+                <span th:text="${vagasRestantes}">0</span>
+            </p>
+            <div th:if="${evento.descricao}">
+                <hr class="separador"/>
+                <h2>Descrição</h2>
+                <div th:utext="${evento.descricao}"/>
+            </div>
+        </section>
+        <section>
+            <h2>Tipos de Ingressos</h2>
+            <div th:each="ingresso : ${ingressos}" class="bloco-ingresso">
+                <h3 th:text="${ingresso.tipo}">Tipo</h3>
+                <p>Preço: R$ <span th:text="${ingresso.preco}">0.00</span></p>
+                <p>Disponível: <span th:text="${ingresso.quantidadeRestante}">0</span></p>
+                <div sec:authorize="hasAuthority('COMUM')">
+                    <form th:action="@{/usuario/inscricao}" method="post">
+                        <input type="hidden" name="ingressoId" th:value="${ingresso.id}"/>
+                        <label>
+                            Quantidade:
+                            <input type="number"
+                                   name="quantidade"
+                                   min="1"
+                                   th:attr="max=${ingresso.quantidadeRestante}"
+                                   value="1"/>
+                        </label>
+                        <button type="submit" class="add-button">Comprar</button>
+                    </form>
+                </div>
+                <div sec:authorize="isAuthenticated() and !hasAuthority('COMUM')">
+                    <button class="add-button" disabled>
+                        Somente usuários COMUM podem comprar
+                    </button>
+                </div>
+                <div sec:authorize="isAnonymous()">
+                    <a th:href="@{/login}" class="add-button">
+                        Faça login para comprar um ingresso
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
 </body>
 </html>

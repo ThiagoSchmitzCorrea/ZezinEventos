@@ -1,15 +1,15 @@
 package br.vianna.zezineventos.controller.publico;
 
 import br.vianna.zezineventos.model.Evento;
-import br.vianna.zezineventos.model.repository.EventoRepository;
-import br.vianna.zezineventos.model.repository.IngressoRepository;
-import org.springframework.ui.Model;
+import br.vianna.zezineventos.model.Ingresso;
+import br.vianna.zezineventos.service.EventoService;
+import br.vianna.zezineventos.service.IngressoService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -18,25 +18,39 @@ import java.util.List;
 public class PublicoController {
 
     @Autowired
-    private EventoRepository eventoRepository;
+    private EventoService eventoService;
 
     @Autowired
-    private IngressoRepository ingressoRepository;
+    private IngressoService ingressoService;
 
     @GetMapping
     public String home(Model model) {
         Pageable pageable = PageRequest.of(0, 5);
-        List<Evento> eventosMaisVendidos = eventoRepository.findTop5ByOrderByIngressosVendidosDesc(pageable);
+        List<Evento> eventosMaisVendidos = eventoService.findTop5ByIngressosVendidos(pageable);
         model.addAttribute("eventosPopulares", eventosMaisVendidos);
         return "publico/home";
     }
 
-
     @GetMapping("/eventos")
     public String listarTodosEventos(Model model) {
-        List<Evento> todosEventos = eventoRepository.findAll();
+        List<Evento> todosEventos = eventoService.findAll();
         model.addAttribute("eventos", todosEventos);
         return "publico/eventos";
     }
-}
 
+    @GetMapping("/eventos/{id}")
+    public String infoEvento(@PathVariable Long id, Model model) {
+        Evento evento = eventoService.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Evento não encontrado: " + id));
+
+        int totalVagas     = ingressoService.totalIngressosDisponiveis(evento);
+        int vagasRestantes = ingressoService.vagasRestantes(evento);
+        List<Ingresso> ingressos = ingressoService.findByEvento(evento);
+
+        model.addAttribute("evento", evento);
+        model.addAttribute("totalVagas", totalVagas);
+        model.addAttribute("vagasRestantes", vagasRestantes);
+        model.addAttribute("ingressos", ingressos);
+        return "comum/infoEventos";
+    }
+}
