@@ -96,14 +96,50 @@ public class OrganizadorController {
         return "redirect:/organizador/meusEventos";
     }
 
+
+    @GetMapping("/editarInfoEvento")
+    public String editarEventoForm(@RequestParam Long id, Model model, Principal principal) {
+        Usuario organizador = usuarioRepository.findByEmail(principal.getName());
+        Evento evento = eventoRepository.findById(id).orElse(null);
+        if (evento == null || !evento.getOrganizador().getId().equals(organizador.getId())) {
+            return "redirect:/organizador/meusEventos";
+        }
+        model.addAttribute("evento", evento);
+        return "organizador/editarInfoEvento";
+    }
+
+    @PostMapping("/editarInfoEvento")
+    public String editarEvento(
+            @RequestParam Long id,
+            @RequestParam String nome,
+            @RequestParam String subtitulo,
+            @RequestParam String tipo,
+            @RequestParam String descricao,
+            @RequestParam String dataHora,
+            @RequestParam String local,
+            Principal principal) {
+
+        Usuario organizador = usuarioRepository.findByEmail(principal.getName());
+        Evento evento = eventoRepository.findById(id).orElse(null);
+        if (evento == null || !evento.getOrganizador().getId().equals(organizador.getId())) {
+            return "redirect:/organizador/meusEventos";
+        }
+        evento.setNome(nome);
+        evento.setSubtitulo(subtitulo);
+        evento.setTipo(tipo);
+        evento.setDescricao(descricao);
+        evento.setDataHora(LocalDateTime.parse(dataHora));
+        evento.setLocal(local);
+        eventoRepository.save(evento);
+        return "redirect:/organizador/meusEventos";
+    }
+
     @GetMapping("/perfil")
     public String perfil(Model model, Principal principal) {
         Usuario organizador = usuarioRepository.findByEmail(principal.getName());
         int totalEventos = eventoRepository.countByOrganizador(organizador);
-
         model.addAttribute("usuario", organizador);
         model.addAttribute("totalEventos", totalEventos);
-
         return "organizador/perfilOrg";
     }
 
@@ -112,18 +148,16 @@ public class OrganizadorController {
                                   @RequestParam String email,
                                   @RequestParam(required = false) String senha,
                                   Principal principal) {
-
         Usuario organizador = usuarioRepository.findByEmail(principal.getName());
-
         organizador.setNome(nome);
         organizador.setEmail(email);
-
         if (senha != null && !senha.isBlank()) {
             organizador.setSenhaHash(passwordEncoder.encode(senha));
         }
-
         usuarioRepository.save(organizador);
-
         return "redirect:/organizador/perfil?sucesso";
     }
+
 }
+
+

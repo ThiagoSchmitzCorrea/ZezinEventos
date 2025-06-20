@@ -1,10 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Editar Evento</title>
 </head>
 <body>
+<main layout:fragment="conteudo">
+    <div class="auth-container">
+        <h1 class="auth-title">Editar Evento</h1>
+        <p class="auth-subtitle">Altere as informações do evento conforme necessário.</p>
 
+        <form th:action="@{/organizador/editarInfoEvento}" method="post" class="auth-form">
+            <input type="hidden" name="id" th:value="${evento.id}" />
+
+            <div class="form-group">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" th:value="${evento.nome}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subtitulo">Subtítulo</label>
+                <input type="text" id="subtitulo" name="subtitulo" th:value="${evento.subtitulo}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="tipo">Tipo de Evento</label>
+                <input type="text" id="tipo" name="tipo" th:value="${evento.tipo}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" name="descricao" class="textarea-mensagem" required
+                          th:text="${evento.descricao}"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="dataHora">Data e Hora</label>
+                <input type="datetime-local" id="dataHora" name="dataHora"
+                       th:value="${evento.dataHora.toString().substring(0,16)}" required>
+
+            </div>
+
+            <div class="form-group">
+                <label for="local">Local do Evento</label>
+                <input type="text" id="local" name="local" th:value="${evento.local}" required>
+            </div>
+
+            <button type="submit" class="auth-button">Salvar Alterações</button>
+        </form>
+
+        <a href="/organizador/meusEventos" class="auth-link"
+           style="margin-top: 1rem; display: block; text-align: center;">
+            Voltar para Meus Eventos
+        </a>
+    </div>
+</main>
 </body>
 </html>

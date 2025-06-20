@@ -1,47 +1,60 @@
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
 <head>
     <title>Meus Eventos</title>
+    <script>
+        function toggleCancel(checkbox) {
+            const id = checkbox.getAttribute("data-id");
+            const cancelado = checkbox.checked;
+            fetch("/organizador/eventos/cancelar", {
+                method: "POST",
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: `id=${id}&cancelado=${cancelado}`
+            })
+                .then(res => {
+                    if (!res.ok) throw new Error("Erro ao atualizar status");
+                })
+                .catch(err => {
+                    alert("Erro ao atualizar status");
+                    checkbox.checked = !cancelado;
+                });
+        }
+    </script>
 </head>
 <body>
 <main layout:fragment="conteudo">
     <h1 class="page-title">Meus Eventos</h1>
 
-    <div class="auth-container">
-        <div th:if="${!aprovado}">
-            <p class="auth-subtitle" style="text-align: center;">Esperando aprovação do admin.</p>
-        </div>
+    <table class="styled-table">
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Data/Hora</th>
+            <th>Local</th>
+            <th>Tipo</th>
+            <th>Editar</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="evento : ${eventos}">
+            <td th:text="${evento.nome}">Nome do Evento</td>
+            <td th:text="${#temporals.format(evento.dataHora,'dd/MM/yyyy HH:mm')}">dd/MM/yyyy HH:mm</td>
+            <td th:text="${evento.local}">Local do Evento</td>
+            <td th:text="${evento.tipo}">Tipo de Evento</td>
+            <td>
+                <a th:href="@{/organizador/editarInfoEvento(id=${evento.id})}"
+                   class="auth-button"
+                   style="width:auto; padding:0.5rem 1rem; font-size:0.9rem;">
+                    Editar
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
 
-        <div th:if="${aprovado}">
-            <div style="text-align: right; margin-bottom: 2rem;">
-                <a href="/organizador/registrarEvento" class="auth-button" style="max-width: 300px;">+ Novo Evento</a>
-            </div>
-            <div th:if="${#lists.isEmpty(eventos)}">
-                <p class="auth-subtitle" style="text-align: center;">Você ainda não cadastrou nenhum evento.</p>
-            </div>
-
-            <table th:if="${not #lists.isEmpty(eventos)}" class="styled-table">
-                <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Data/Hora</th>
-                    <th>Local</th>
-                    <th>Tipo</th>
-                    <th>Cancelado</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr th:each="evento : ${eventos}">
-                    <td th:text="${evento.nome}">Evento</td>
-                    <td th:text="${#temporals.format(evento.dataHora, 'dd/MM/yyyy HH:mm')}">Data</td>
-                    <td th:text="${evento.local}">Local</td>
-                    <td th:text="${evento.tipo}">Tipo</td>
-                    <td th:text="${evento.cancelado ? 'Sim' : 'Não'}">Status</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
 </main>
 </body>
 </html>

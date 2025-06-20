@@ -462,3 +462,37 @@ main {
 .cancelado {
     background-color: #ffe5e5 !important;
 }
+
+.auth-container > .btn-container {
+    text-align: center;
+}
+.auth-container > .btn-container .novo-evento-btn {
+    display: inline-block;
+    max-width: 300px;
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.eventos-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+@media (max-width: 1200px) {
+    .eventos-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (max-width: 800px) {
+    .eventos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 500px) {
+    .eventos-grid {
+        grid-template-columns: 1fr;
+    }
+}
