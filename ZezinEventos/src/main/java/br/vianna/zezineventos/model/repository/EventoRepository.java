@@ -15,6 +15,9 @@ public interface EventoRepository extends JpaRepository<Evento, Long> {
 
     List<Evento> findByOrganizador(Usuario organizador);
 
+    int countByOrganizador(Usuario organizador);
+
+
     @Query("SELECT e FROM Evento e LEFT JOIN e.ingressos i GROUP BY e ORDER BY SUM(i.quantidadeTotal - i.quantidadeRestante) DESC")
     List<Evento> findTop5ByOrderByIngressosVendidosDesc(Pageable pageable);
 }

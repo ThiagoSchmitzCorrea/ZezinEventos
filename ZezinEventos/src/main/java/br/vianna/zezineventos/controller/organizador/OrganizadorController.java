@@ -8,17 +8,15 @@ import br.vianna.zezineventos.model.repository.EventoRepository;
 import br.vianna.zezineventos.model.repository.IngressoRepository;
 import br.vianna.zezineventos.model.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.math.BigDecimal;
 
 @Controller
 @RequestMapping("/organizador")
@@ -32,6 +30,9 @@ public class OrganizadorController {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private BCryptPasswordEncoder passwordEncoder;
 
     @GetMapping("/meusEventos")
     public String meusEventos(Model model, Principal principal) {
@@ -93,5 +94,36 @@ public class OrganizadorController {
         }
 
         return "redirect:/organizador/meusEventos";
+    }
+
+    @GetMapping("/perfil")
+    public String perfil(Model model, Principal principal) {
+        Usuario organizador = usuarioRepository.findByEmail(principal.getName());
+        int totalEventos = eventoRepository.countByOrganizador(organizador);
+
+        model.addAttribute("usuario", organizador);
+        model.addAttribute("totalEventos", totalEventos);
+
+        return "organizador/perfilOrg";
+    }
+
+    @PostMapping("/perfil")
+    public String atualizarPerfil(@RequestParam String nome,
+                                  @RequestParam String email,
+                                  @RequestParam(required = false) String senha,
+                                  Principal principal) {
+
+        Usuario organizador = usuarioRepository.findByEmail(principal.getName());
+
+        organizador.setNome(nome);
+        organizador.setEmail(email);
+
+        if (senha != null && !senha.isBlank()) {
+            organizador.setSenhaHash(passwordEncoder.encode(senha));
+        }
+
+        usuarioRepository.save(organizador);
+
+        return "redirect:/organizador/perfil?sucesso";
     }
 }

@@ -1,10 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Perfil do Organizador</title>
 </head>
 <body>
+<main layout:fragment="conteudo">
+    <div class="auth-container">
+        <h1 class="auth-title">Meu Perfil de Organizador</h1>
+        <p class="auth-subtitle">Gerencie suas informações e veja seu desempenho.</p>
 
+        <form th:action="@{/organizador/perfil}" method="post" class="auth-form">
+            <div class="form-group">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" th:value="${usuario.nome}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" th:value="${usuario.email}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="senha">Nova senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Digite uma nova senha">
+            </div>
+
+            <button type="submit" class="auth-button">Salvar Alterações</button>
+        </form>
+
+        <div th:if="${mensagem}" id="mensagemSucesso" class="mensagem-sucesso" th:text="${mensagem}"></div>
+
+        <div class="auth-form" style="margin-top: 2rem;">
+            <div class="form-group">
+                <label>Total de Eventos Criados</label>
+                <input type="text" th:value="${totalEventos}" disabled>
+            </div>
+        </div>
+
+        <form th:action="@{/logout}" method="post" style="margin-top: 1.5rem;">
+            <button type="submit" class="auth-button" style="background-color: #dc2626;">Sair da Conta</button>
+        </form>
+    </div>
+</main>
+
+<script>
+    setTimeout(() => {
+        const msg = document.getElementById("mensagemSucesso");
+        if (msg) msg.style.display = "none";
+    }, 3000);
+</script>
 </body>
 </html>
