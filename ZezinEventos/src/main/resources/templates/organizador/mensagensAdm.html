@@ -1,10 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Mensagens do Organizador</title>
 </head>
 <body>
+<main layout:fragment="conteudo">
+    <div class="container mx-auto p-6">
+        <h1 class="text-2xl font-bold mb-4">Minhas Mensagens</h1>
+        <div class="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <div th:each="mensagem : ${mensagens}"
+                 class="card border rounded-lg p-4 shadow hover:shadow-md cursor-pointer"
+                 th:onclick="'openModal(\'modal-'+${mensagem.id}+'\' )'">
+                <h2 class="text-lg font-semibold mb-1"
+                    th:text="${mensagem.titulo}">Título da Mensagem</h2>
+                <p class="text-sm text-gray-600 mb-2"
+                   th:text="${mensagem.evento != null ? mensagem.evento.nome : 'Geral'}">
+                    Nome do Evento
+                </p>
+                <p class="text-xs text-gray-500"
+                   th:text="${#temporals.format(mensagem.dataEnvio, 'dd/MM/yyyy HH:mm')}">
+                    01/01/2025 14:30
+                </p>
+            </div>
+        </div>
+        <div th:each="mensagem : ${mensagens}">
+            <div th:id="'modal-'+${mensagem.id}"
+                 class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+                <div class="bg-white rounded-lg w-11/12 md:w-2/3 lg:w-1/2 p-6 relative">
+                    <button type="button"
+                            class="absolute top-3 right-3 text-2xl font-bold leading-none"
+                            th:onclick="'closeModal(\'modal-'+${mensagem.id}+'\' )'">&times;</button>
+                    <h2 class="text-xl font-bold mb-2" th:text="${mensagem.titulo}">Título</h2>
+                    <p class="text-sm text-gray-600 mb-4">
+                        <span th:text="${mensagem.evento != null ? 'Evento: ' + mensagem.evento.nome : 'Sem evento'}"></span><br/>
+                        <span th:text="'Enviado por: ' + mensagem.remetente.nome"></span><br/>
+                        <span th:text="${#temporals.format(mensagem.dataEnvio, 'dd/MM/yyyy HH:mm')}"></span>
+                    </p>
+                    <div class="prose prose-sm text-gray-800 whitespace-pre-line"
+                         th:text="${mensagem.conteudo}">
+                        Conteúdo completo da mensagem...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
 
+<script>
+    function openModal(id) {
+        document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+    }
+</script>
 </body>
 </html>

@@ -2,10 +2,12 @@ package br.vianna.zezineventos.controller.organizador;
 
 import br.vianna.zezineventos.model.Evento;
 import br.vianna.zezineventos.model.Ingresso;
+import br.vianna.zezineventos.model.Mensagem;
 import br.vianna.zezineventos.model.TipoUsuario;
 import br.vianna.zezineventos.model.Usuario;
 import br.vianna.zezineventos.model.repository.EventoRepository;
 import br.vianna.zezineventos.model.repository.IngressoRepository;
+import br.vianna.zezineventos.model.repository.MensagemRepository;
 import br.vianna.zezineventos.model.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -27,6 +29,9 @@ public class OrganizadorController {
 
     @Autowired
     private IngressoRepository ingressoRepository;
+
+    @Autowired
+    private MensagemRepository mensagemRepository;
 
     @Autowired
     private UsuarioRepository usuarioRepository;
@@ -158,6 +163,14 @@ public class OrganizadorController {
         return "redirect:/organizador/perfil?sucesso";
     }
 
+    @GetMapping("/mensagens")
+    public String minhasMensagens(Model model, Principal principal) {
+        Usuario organizador = usuarioRepository.findByEmail(principal.getName());
+        List<Mensagem> mensagens =
+                mensagemRepository.findByDestinatarioOrderByDataEnvioDesc(organizador);
+        model.addAttribute("mensagens", mensagens);
+        return "organizador/mensagensAdm";
+    }
 }
 
 
