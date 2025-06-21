@@ -4,15 +4,14 @@ import br.vianna.zezineventos.model.Evento;
 import br.vianna.zezineventos.model.Mensagem;
 import br.vianna.zezineventos.model.TipoUsuario;
 import br.vianna.zezineventos.model.Usuario;
-import br.vianna.zezineventos.model.repository.EventoRepository;
-import br.vianna.zezineventos.model.repository.MensagemRepository;
-import br.vianna.zezineventos.model.repository.UsuarioRepository;
+import br.vianna.zezineventos.model.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -23,6 +22,9 @@ public class AdminController {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private CompraRepository compraRepository;
 
     @Autowired
     private MensagemRepository mensagemRepository;
@@ -103,5 +105,26 @@ public class AdminController {
 
         mensagemRepository.save(mensagem);
         return "redirect:/admin/organizadores";
+    }
+
+    @GetMapping("/dashboard")
+    public String dashboard(Model model) {
+        long numEventos          = eventoRepository.count();
+        long numOrganizadores    = usuarioRepository.countByTipo(TipoUsuario.ORGANIZADOR);
+        long numUsuariosComuns   = usuarioRepository.countByTipo(TipoUsuario.COMUM);
+        BigDecimal totalReceita = compraRepository.sumReceitaTotal();
+
+        model.addAttribute("numEventos", numEventos);
+        model.addAttribute("numOrganizadores", numOrganizadores);
+        model.addAttribute("numUsuariosComuns", numUsuariosComuns);
+        model.addAttribute("totalReceita", totalReceita);
+
+        return "admin/dashboard";
+    }
+
+    @GetMapping("/eventos")
+    public String listarEventos(Model model) {
+        model.addAttribute("eventos", eventoRepository.findAll());
+        return "admin/eventosCadastrados";
     }
 }

@@ -1,10 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Eventos Registrados</title>
 </head>
 <body>
+<main layout:fragment="conteudo">
+    <h1 class="page-title">Eventos Registrados</h1>
 
+    <table class="styled-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Subtítulo</th>
+            <th>Tipo</th>
+            <th>Local</th>
+            <th>Data / Hora</th>
+            <th>Organizador</th>
+            <th>Cancelado</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="evento : ${eventos}">
+            <td th:text="${evento.id}">1</td>
+            <td th:text="${evento.nome}">Nome do Evento</td>
+            <td th:text="${evento.subtitulo}">Subtítulo</td>
+            <td th:text="${evento.tipo}">Tipo</td>
+            <td th:text="${evento.local}">Local</td>
+            <td th:text="${#temporals.format(evento.dataHora, 'dd/MM/yyyy HH:mm')}">
+                21/06/2025 19:00
+            </td>
+            <td th:text="${evento.organizador.nome}">Organizador</td>
+            <td th:text="${evento.cancelado} ? 'Sim' : 'Não'">Não</td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(eventos)}">
+            <td colspan="9" style="text-align:center; color:#4b5563;">
+                Nenhum evento cadastrado.
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
 </body>
 </html>
