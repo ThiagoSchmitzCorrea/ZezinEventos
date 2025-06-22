@@ -5,6 +5,9 @@ import br.vianna.zezineventos.model.Ingresso;
 import br.vianna.zezineventos.model.Mensagem;
 import br.vianna.zezineventos.model.TipoUsuario;
 import br.vianna.zezineventos.model.Usuario;
+import br.vianna.zezineventos.model.dto.EventoDTO;
+import br.vianna.zezineventos.model.dto.MensagemDTO;
+import br.vianna.zezineventos.model.dto.UsuarioDTO;
 import br.vianna.zezineventos.model.repository.EventoRepository;
 import br.vianna.zezineventos.model.repository.IngressoRepository;
 import br.vianna.zezineventos.model.repository.MensagemRepository;
@@ -48,8 +51,22 @@ public class OrganizadorController {
             return "organizador/meusEventos";
         }
 
+        List<EventoDTO> eventos = eventoRepository.findByOrganizador(organizador)
+                .stream()
+                .map(e -> {
+                    EventoDTO dto = new EventoDTO();
+                    dto.setId(e.getId());
+                    dto.setNome(e.getNome());
+                    dto.setTipo(e.getTipo());
+                    dto.setDataHora(e.getDataHora());
+                    dto.setLocal(e.getLocal());
+                    dto.setOrganizador(organizador.getNome());
+                    return dto;
+                })
+                .toList();
+
         model.addAttribute("aprovado", true);
-        model.addAttribute("eventos", eventoRepository.findByOrganizador(organizador));
+        model.addAttribute("eventos", eventos);
         return "organizador/meusEventos";
     }
 
@@ -166,8 +183,29 @@ public class OrganizadorController {
     @GetMapping("/mensagens")
     public String minhasMensagens(Model model, Principal principal) {
         Usuario organizador = usuarioRepository.findByEmail(principal.getName());
-        List<Mensagem> mensagens =
-                mensagemRepository.findByDestinatarioOrderByDataEnvioDesc(organizador);
+
+        List<MensagemDTO> mensagens = mensagemRepository.findByDestinatarioOrderByDataEnvioDesc(organizador)
+                .stream()
+                .map(m -> {
+                    MensagemDTO dto = new MensagemDTO();
+                    dto.setId(m.getId());
+                    dto.setTitulo(m.getTitulo());
+                    dto.setConteudo(m.getConteudo());
+
+                    UsuarioDTO remetenteDTO = new UsuarioDTO();
+                    remetenteDTO.setNome(m.getRemetente().getNome());
+                    dto.setRemetente(remetenteDTO);
+
+                    if (m.getEvento() != null) {
+                        EventoDTO eventoDTO = new EventoDTO();
+                        eventoDTO.setNome(m.getEvento().getNome());
+                        dto.setEvento(eventoDTO);
+                    }
+
+                    dto.setDataEnvio(m.getDataEnvio());
+                    return dto;
+                })
+                .toList();
         model.addAttribute("mensagens", mensagens);
         return "organizador/mensagensAdm";
     }

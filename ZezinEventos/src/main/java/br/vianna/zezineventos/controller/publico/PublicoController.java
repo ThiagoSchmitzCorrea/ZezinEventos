@@ -2,6 +2,8 @@ package br.vianna.zezineventos.controller.publico;
 
 import br.vianna.zezineventos.model.Evento;
 import br.vianna.zezineventos.model.Ingresso;
+import br.vianna.zezineventos.model.dto.EventoDTO;
+import br.vianna.zezineventos.model.repository.EventoRepository;
 import br.vianna.zezineventos.service.EventoService;
 import br.vianna.zezineventos.service.IngressoService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +23,9 @@ public class PublicoController {
     private EventoService eventoService;
 
     @Autowired
+    private EventoRepository eventoRepository;
+
+    @Autowired
     private IngressoService ingressoService;
 
     @GetMapping
@@ -33,8 +38,20 @@ public class PublicoController {
 
     @GetMapping("/eventos")
     public String listarTodosEventos(Model model) {
-        List<Evento> todosEventos = eventoService.findAll();
-        model.addAttribute("eventos", todosEventos);
+        List<EventoDTO> eventos = eventoRepository.findAll()
+                .stream()
+                .map(e -> {
+                    EventoDTO dto = new EventoDTO();
+                    dto.setId(e.getId());
+                    dto.setNome(e.getNome());
+                    dto.setTipo(e.getTipo());
+                    dto.setDataHora(e.getDataHora());
+                    dto.setLocal(e.getLocal());
+                    dto.setOrganizador(e.getOrganizador().getNome());
+                    return dto;
+                })
+                .toList();
+        model.addAttribute("eventos", eventos);
         return "publico/eventos";
     }
 

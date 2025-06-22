@@ -4,6 +4,8 @@ import br.vianna.zezineventos.model.Evento;
 import br.vianna.zezineventos.model.Mensagem;
 import br.vianna.zezineventos.model.TipoUsuario;
 import br.vianna.zezineventos.model.Usuario;
+import br.vianna.zezineventos.model.dto.EventoDTO;
+import br.vianna.zezineventos.model.dto.UsuarioDTO;
 import br.vianna.zezineventos.model.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -34,7 +36,18 @@ public class AdminController {
 
     @GetMapping("/usuariosComuns")
     public String listarUsuariosComuns(Model model) {
-        List<Usuario> usuarios = usuarioRepository.findByTipo(TipoUsuario.COMUM);
+        List<UsuarioDTO> usuarios = usuarioRepository.findByTipo(TipoUsuario.COMUM)
+                .stream()
+                .map(u -> {
+                    UsuarioDTO dto = new UsuarioDTO();
+                    dto.setId(u.getId());
+                    dto.setNome(u.getNome());
+                    dto.setEmail(u.getEmail());
+                    dto.setTipo(u.getTipo());
+                    dto.setAprovado(u.getAprovado());
+                    return dto;
+                })
+                .toList();
         model.addAttribute("usuarios", usuarios);
         return "admin/usuariosComuns";
     }
@@ -48,15 +61,19 @@ public class AdminController {
     @GetMapping("/organizadores")
     public String listarOrganizadores(Model model) {
         List<Usuario> organizadores = usuarioRepository.findByTipo(TipoUsuario.ORGANIZADOR);
-        Map<Long, List<Evento>> eventosPorOrganizador = new HashMap<>();
 
+        Map<Long, List<EventoDTO>> eventosMap = new HashMap<>();
         for (Usuario org : organizadores) {
-            List<Evento> eventos = eventoRepository.findByOrganizadorId(org.getId());
-            eventosPorOrganizador.put(org.getId(), eventos);
+            List<EventoDTO> eventos = eventoRepository.findByOrganizador(org).stream().map(e -> {
+                EventoDTO dto = new EventoDTO();
+                dto.setId(e.getId());
+                dto.setNome(e.getNome());
+                return dto;
+            }).toList();
+            eventosMap.put(org.getId(), eventos);
         }
-
         model.addAttribute("organizadores", organizadores);
-        model.addAttribute("eventosMap", eventosPorOrganizador);
+        model.addAttribute("eventosMap", eventosMap);
         return "admin/organizadores";
     }
 
@@ -124,7 +141,22 @@ public class AdminController {
 
     @GetMapping("/eventos")
     public String listarEventos(Model model) {
-        model.addAttribute("eventos", eventoRepository.findAll());
+        List<EventoDTO> eventos = eventoRepository.findAll()
+                .stream()
+                .map(e -> {
+                    EventoDTO dto = new EventoDTO();
+                    dto.setId(e.getId());
+                    dto.setNome(e.getNome());
+                    dto.setSubtitulo(e.getSubtitulo());
+                    dto.setTipo(e.getTipo());
+                    dto.setDataHora(e.getDataHora());
+                    dto.setLocal(e.getLocal());
+                    dto.setOrganizador(e.getOrganizador().getNome());
+                    return dto;
+                })
+                .toList();
+
+        model.addAttribute("eventos", eventos);
         return "admin/eventosCadastrados";
     }
 }

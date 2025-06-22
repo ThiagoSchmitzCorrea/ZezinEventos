@@ -3,6 +3,8 @@ package br.vianna.zezineventos.controller.comum;
 import br.vianna.zezineventos.model.Carteira;
 import br.vianna.zezineventos.model.Compra;
 import br.vianna.zezineventos.model.Usuario;
+import br.vianna.zezineventos.model.dto.CompraDTO;
+import br.vianna.zezineventos.model.dto.IngressoDTO;
 import br.vianna.zezineventos.model.repository.CarteiraRepository;
 import br.vianna.zezineventos.model.repository.CompraRepository;
 import br.vianna.zezineventos.model.repository.UsuarioRepository;
@@ -65,10 +67,33 @@ public class UsuarioController {
         usuarioRepository.save(usuario);
         return "redirect:/usuario/perfilComum?sucesso";
     }
+
     @GetMapping("/meusIngressos")
     public String meusIngressos(Model model, Principal principal) {
         String email = principal.getName();
-        List<Compra> minhasIngressos = compraService.findByUsuarioEmail(email);
+
+        List<Compra> compras = compraService.findByUsuarioEmail(email);
+
+        List<CompraDTO> minhasIngressos = compras.stream()
+                .map(c -> {
+                    IngressoDTO ingressoDTO = new IngressoDTO();
+                    ingressoDTO.setId(c.getIngresso().getId());
+                    ingressoDTO.setTipo(c.getIngresso().getTipo());
+                    ingressoDTO.setPreco(c.getIngresso().getPreco());
+                    ingressoDTO.setNomeEvento(c.getIngresso().getEvento().getNome());
+                    ingressoDTO.setDataEvento(c.getIngresso().getEvento().getDataHora().toString());
+
+                    CompraDTO dto = new CompraDTO();
+                    dto.setId(c.getId());
+                    dto.setQuantidade(c.getQuantidade());
+                    dto.setPrecoTotal(c.getPrecoTotal());
+                    dto.setIngresso(ingressoDTO);
+                    dto.setCancelada(c.getCancelada());
+
+                    return dto;
+                })
+                .toList();
+
         model.addAttribute("minhasIngressos", minhasIngressos);
         return "comum/meusIngressos";
     }

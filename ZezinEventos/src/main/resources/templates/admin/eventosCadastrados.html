@@ -33,7 +33,7 @@
             <td th:text="${#temporals.format(evento.dataHora, 'dd/MM/yyyy HH:mm')}">
                 21/06/2025 19:00
             </td>
-            <td th:text="${evento.organizador.nome}">Organizador</td>
+            <td th:text="${evento.organizador}">Organizador</td>
             <td th:text="${evento.cancelado} ? 'Sim' : 'Não'">Não</td>
         </tr>
         <tr th:if="${#lists.isEmpty(eventos)}">
