@@ -1,8 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{template}">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
 <head>
     <title>Meus Eventos</title>
     <script>
@@ -27,34 +24,43 @@
 <body>
 <main layout:fragment="conteudo">
     <h1 class="page-title">Meus Eventos</h1>
-
-    <table class="styled-table">
-        <thead>
-        <tr>
-            <th>Nome</th>
-            <th>Data/Hora</th>
-            <th>Local</th>
-            <th>Tipo</th>
-            <th>Editar</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="evento : ${eventos}">
-            <td th:text="${evento.nome}">Nome do Evento</td>
-            <td th:text="${#temporals.format(evento.dataHora,'dd/MM/yyyy HH:mm')}">dd/MM/yyyy HH:mm</td>
-            <td th:text="${evento.local}">Local do Evento</td>
-            <td th:text="${evento.tipo}">Tipo de Evento</td>
-            <td>
-                <a th:href="@{/organizador/editarInfoEvento(id=${evento.id})}"
-                   class="auth-button"
-                   style="width:auto; padding:0.5rem 1rem; font-size:0.9rem;">
-                    Editar
-                </a>
-            </td>
-        </tr>
-        </tbody>
-    </table>
-
+    <div th:unless="${aprovado}" class="mensagem-nao-aprovado">
+        <p>Esperando aprovação do Admin</p>
+    </div>
+    <div th:if="${aprovado}">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h2 style="margin: 0;"></h2>
+            <a href="/organizador/registrarEvento" class="add-button" style="width: auto; padding: 0.6rem 1.2rem;">
+                + Novo Evento
+            </a>
+        </div>
+        <table class="styled-table">
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Data/Hora</th>
+                <th>Local</th>
+                <th>Tipo</th>
+                <th>Editar</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="evento : ${eventos}">
+                <td th:text="${evento.nome}">Nome do Evento</td>
+                <td th:text="${#temporals.format(evento.dataHora,'dd/MM/yyyy HH:mm')}">dd/MM/yyyy HH:mm</td>
+                <td th:text="${evento.local}">Local do Evento</td>
+                <td th:text="${evento.tipo}">Tipo de Evento</td>
+                <td>
+                    <a th:href="@{/organizador/editarInfoEvento(id=${evento.id})}"
+                       class="auth-button"
+                       style="width:auto; padding:0.5rem 1rem; font-size:0.9rem;">
+                        Editar
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
 </main>
 </body>
 </html>

@@ -9,7 +9,10 @@
     <p class="eventos-subtitle">Aqui você encontra todos os eventos disponíveis na plataforma.</p>
 
     <div class="search-bar-container">
-        <input type="text" placeholder="Buscar eventos..." class="search-bar" />
+        <form method="get" action="/eventos">
+            <input type="text" name="busca" placeholder="Buscar eventos..." class="search-bar"
+                   th:value="${busca}" />
+        </form>
     </div>
 
     <div class="todos-eventos-grid" id="eventosGrid">
@@ -23,26 +26,6 @@
             </div>
         </a>
     </div>
-
-    <div class="load-more-container">
-        <button class="load-more-btn" onclick="mostrarMaisEventos()">&#x25BC;</button>
-    </div>
 </main>
-
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        document.querySelector('.load-more-btn').addEventListener('click', () => {
-            const cards = document.querySelectorAll('.evento-mini-card.hidden');
-            let count = 0;
-            for (let i = 0; i < cards.length && count < 32; i++) {
-                cards[i].classList.remove('hidden');
-                count++;
-            }
-            if (!document.querySelector('.evento-mini-card.hidden')) {
-                document.querySelector('.load-more-container').style.display = 'none';
-            }
-        });
-    });
-</script>
 </body>
 </html>

@@ -37,9 +37,11 @@ public class PublicoController {
     }
 
     @GetMapping("/eventos")
-    public String listarTodosEventos(Model model) {
+    public String listarTodosEventos(@RequestParam(required = false) String busca, Model model) {
         List<EventoDTO> eventos = eventoRepository.findAll()
                 .stream()
+                .filter(e -> busca == null || busca.isBlank() ||
+                        e.getNome().toLowerCase().contains(busca.toLowerCase()))
                 .map(e -> {
                     EventoDTO dto = new EventoDTO();
                     dto.setId(e.getId());
@@ -52,6 +54,7 @@ public class PublicoController {
                 })
                 .toList();
         model.addAttribute("eventos", eventos);
+        model.addAttribute("busca", busca);
         return "publico/eventos";
     }
 

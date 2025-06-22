@@ -17,9 +17,6 @@
                 <strong>Data & Hora:</strong>
                 <span th:text="${#temporals.format(evento.dataHora, 'dd/MM/yyyy HH:mm')}"/>
             </p>
-            <p><strong>Vagas totais:</strong>
-                <span th:text="${totalVagas}">0</span>
-            </p>
             <p><strong>Vagas restantes:</strong>
                 <span th:text="${vagasRestantes}">0</span>
             </p>
