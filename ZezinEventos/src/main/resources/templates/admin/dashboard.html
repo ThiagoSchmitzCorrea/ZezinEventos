@@ -5,28 +5,29 @@
 </head>
 <body>
 <main layout:fragment="conteudo">
-    <div class="container mx-auto py-8">
-        <h1 class="text-3xl font-bold mb-6">Dashboard Administrativo</h1>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="p-4 bg-white rounded-xl shadow">
-                <h2 class="text-xl font-semibold mb-2">Eventos Registrados</h2>
-                <p class="text-4xl font-bold text-center" th:text="${numEventos}">0</p>
+    <section class="dashboard-container">
+        <h1 class="page-title">Painel Administrativo</h1>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h2 class="dashboard-label">Eventos Registrados</h2>
+                <p class="dashboard-valor" th:text="${numEventos}">0</p>
             </div>
-            <div class="p-4 bg-white rounded-xl shadow">
-                <h2 class="text-xl font-semibold mb-2">Organizadores</h2>
-                <p class="text-4xl font-bold text-center" th:text="${numOrganizadores}">0</p>
+            <div class="dashboard-card">
+                <h2 class="dashboard-label">Organizadores</h2>
+                <p class="dashboard-valor" th:text="${numOrganizadores}">0</p>
             </div>
-            <div class="p-4 bg-white rounded-xl shadow">
-                <h2 class="text-xl font-semibold mb-2">Usuários Comuns</h2>
-                <p class="text-4xl font-bold text-center" th:text="${numUsuariosComuns}">0</p>
+            <div class="dashboard-card">
+                <h2 class="dashboard-label">Usuários Comuns</h2>
+                <p class="dashboard-valor" th:text="${numUsuariosComuns}">0</p>
             </div>
-            <div class="p-4 bg-white rounded-xl shadow">
-                <h2 class="text-xl font-semibold mb-2">Receita Total</h2>
-                <p class="text-4xl font-bold text-center"
+            <div class="dashboard-card">
+                <h2 class="dashboard-label">Receita Total</h2>
+                <p class="dashboard-valor"
                    th:text="${#numbers.formatDecimal(totalReceita, 2, 'COMMA', 2, 'POINT')}">R$ 0,00</p>
             </div>
         </div>
-    </div>
+    </section>
 </main>
 </body>
 </html>

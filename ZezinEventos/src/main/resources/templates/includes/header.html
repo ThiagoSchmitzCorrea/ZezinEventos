@@ -2,8 +2,11 @@
     <a href="/" class="logo">Zezin Eventos +</a>
 
     <nav class="nav-wrapper">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/eventos" class="nav-link">Eventos</a>
+        
+        <span th:if="${not #authorization.expression('isAuthenticated()') or #authorization.expression('hasAuthority(''COMUM'')')}">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/eventos" class="nav-link">Eventos</a>
+        </span>
 
         <span th:if="${#authorization.expression('hasAuthority(''COMUM'')')}">
             <a href="/usuario/meusIngressos" class="nav-link">Meus Ingressos</a>
