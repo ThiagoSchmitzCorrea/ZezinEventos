@@ -32,13 +32,6 @@
 
         <div th:if="${mensagem}" id="mensagemSucesso" class="mensagem-sucesso" th:text="${mensagem}"></div>
 
-        <div class="auth-form" style="margin-top: 2rem;">
-            <div class="form-group">
-                <label>Total de Eventos Criados</label>
-                <input type="text" th:value="${totalEventos}" disabled>
-            </div>
-        </div>
-
         <form th:action="@{/logout}" method="post" style="margin-top: 1.5rem;">
             <button type="submit" class="auth-button" style="background-color: #dc2626;">Sair da Conta</button>
         </form>

@@ -1,3 +1,4 @@
+// src/main/java/br/vianna/zezineventos/service/EventoServiceImpl.java
 package br.vianna.zezineventos.service;
 
 import br.vianna.zezineventos.model.Evento;
@@ -13,30 +14,30 @@ import java.util.Optional;
 public class EventoServiceImpl implements EventoService {
 
     @Autowired
-    private EventoRepository repo;
+    private EventoRepository eventoRepository;
 
     @Override
     public List<Evento> findAll() {
-        return repo.findAll();
+        return eventoRepository.findAll();
     }
 
     @Override
-    public List<Evento> findTop5ByIngressosVendidos(Pageable pageable) {
-        return repo.findTop5ByOrderByIngressosVendidosDesc(pageable);
+    public List<Evento> findTop5ByOrderByIngressosVendidosDesc(Pageable pageable) {
+        return eventoRepository.findTop5ByOrderByIngressosVendidosDesc(pageable);
     }
 
     @Override
     public Optional<Evento> findById(Long id) {
-        return repo.findById(id);
+        return eventoRepository.findById(id);
     }
 
     @Override
     public Evento save(Evento evento) {
-        return repo.save(evento);
+        return eventoRepository.save(evento);
     }
 
     @Override
     public void deleteById(Long id) {
-        repo.deleteById(id);
+        eventoRepository.deleteById(id);
     }
 }

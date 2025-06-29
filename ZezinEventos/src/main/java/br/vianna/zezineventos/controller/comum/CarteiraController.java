@@ -3,8 +3,8 @@ package br.vianna.zezineventos.controller.comum;
 import br.vianna.zezineventos.model.Carteira;
 import br.vianna.zezineventos.model.TipoUsuario;
 import br.vianna.zezineventos.model.Usuario;
-import br.vianna.zezineventos.model.repository.CarteiraRepository;
-import br.vianna.zezineventos.model.repository.UsuarioRepository;
+import br.vianna.zezineventos.service.CarteiraService;
+import br.vianna.zezineventos.service.UsuarioService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -20,43 +20,40 @@ import java.security.Principal;
 public class CarteiraController {
 
     @Autowired
-    private UsuarioRepository usuarioRepository;
+    private UsuarioService usuarioService;
 
     @Autowired
-    private CarteiraRepository carteiraRepository;
+    private CarteiraService carteiraService;
 
     @GetMapping("/saldo")
     @ResponseBody
     public ResponseEntity<?> verSaldo(Principal principal) {
-        Usuario usuario = usuarioRepository.findByEmail(principal.getName());
-        if (usuario.getTipo() != TipoUsuario.COMUM || usuario.getCarteira() == null) {
+        Usuario usuario = usuarioService.findByEmail(principal.getName())
+                .orElseThrow();
+        if (usuario.getTipo() != TipoUsuario.COMUM) {
             return ResponseEntity.status(403).body("Apenas usuários comuns possuem carteira.");
         }
-        return ResponseEntity.ok(usuario.getCarteira().getSaldo());
+        Carteira carteira = carteiraService.getOrCreateCarteira(usuario);
+        return ResponseEntity.ok(carteira.getSaldo());
     }
 
     @PostMapping("/adicionar")
     @Transactional
-    public String adicionarSaldo(@RequestParam("valor") BigDecimal valor, Principal principal, RedirectAttributes redirectAttrs) {
-        Usuario usuario = usuarioRepository.findByEmail(principal.getName());
-
-        if (usuario.getTipo() != TipoUsuario.COMUM || usuario.getCarteira() == null) {
+    public String adicionarSaldo(@RequestParam("valor") BigDecimal valor,
+                                 Principal principal,
+                                 RedirectAttributes redirectAttrs) {
+        Usuario usuario = usuarioService.findByEmail(principal.getName())
+                .orElseThrow();
+        if (usuario.getTipo() != TipoUsuario.COMUM) {
             redirectAttrs.addFlashAttribute("erro", "Carteira não encontrada.");
             return "redirect:/usuario/perfilComum";
         }
-
         if (valor.compareTo(BigDecimal.ZERO) <= 0) {
             redirectAttrs.addFlashAttribute("erro", "Valor inválido.");
             return "redirect:/usuario/perfilComum";
         }
-
-        Carteira carteira = usuario.getCarteira();
-        carteira.adicionarSaldo(valor);
-        carteiraRepository.save(carteira);
-
+        carteiraService.adicionarSaldo(usuario, valor);
         redirectAttrs.addFlashAttribute("mensagem", "Saldo adicionado com sucesso!");
         return "redirect:/usuario/perfilComum";
     }
-
-
 }

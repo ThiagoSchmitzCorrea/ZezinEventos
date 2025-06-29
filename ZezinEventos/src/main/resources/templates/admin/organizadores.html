@@ -1,29 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
 <head>
     <title>Organizadores</title>
     <script>
         function toggleModal(organizadorId) {
-            const modal = document.getElementById('modal-' + organizadorId);
+            var modal = document.getElementById('modal-' + organizadorId);
             modal.classList.toggle('hidden');
         }
-
         function toggleAprovado(checkbox) {
-            const id = checkbox.getAttribute("data-id");
-            const aprovado = checkbox.checked;
-
-            fetch("/admin/organizadores/aprovar", {
-                method: "POST",
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: `id=${id}&aprovado=${aprovado}`
+            var id = checkbox.getAttribute('data-id');
+            var aprovado = checkbox.checked;
+            fetch('/admin/organizadores/aprovar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'id=' + id + '&aprovado=' + aprovado
             })
-                .then(res => {
-                    if (!res.ok) throw new Error("Erro ao atualizar aprovação");
+                .then(function(res) {
+                    if (!res.ok) throw new Error('Erro ao atualizar aprovação');
                 })
-                .catch(err => {
-                    alert("Erro ao atualizar aprovação");
+                .catch(function() {
+                    alert('Erro ao atualizar aprovação');
                     checkbox.checked = !aprovado;
                 });
         }
@@ -32,7 +31,6 @@
 <body>
 <main layout:fragment="conteudo">
     <h1 class="page-title">Organizadores Registrados</h1>
-
     <table class="styled-table">
         <thead>
         <tr>
@@ -63,30 +61,45 @@
                 </form>
             </td>
             <td>
-                <button class="auth-button" type="button" th:onclick="'toggleModal(' + ${org.id} + ')'">Mensagem</button>
-
-                <div th:id="'modal-' + ${org.id}" class="modal hidden">
+                <button class="auth-button"
+                        type="button"
+                        th:onclick="|toggleModal(${org.id})|">
+                    Mensagem
+                </button>
+                <div th:id="|modal-${org.id}|"
+                     class="modal hidden">
                     <h3>Enviar Mensagem</h3>
                     <form th:action="@{/admin/mensagem}" method="post">
-                        <input type="hidden" name="organizadorId" th:value="${org.id}" />
+                        <input type="hidden" name="organizadorId"
+                               th:value="${org.id}" />
                         <div class="form-group">
                             <label for="titulo">Título</label>
-                            <input type="text" id="titulo" name="titulo" required class="auth-form-input" />
+                            <input type="text" id="titulo" name="titulo"
+                                   required class="auth-form-input" />
                         </div>
                         <div class="form-group">
                             <label for="eventoId">Evento (opcional)</label>
-                            <select name="eventoId" id="eventoId" class="auth-form-input">
+                            <select name="eventoId" id="eventoId"
+                                    class="auth-form-input">
                                 <option value="">Sem evento</option>
-                                <option th:each="ev : ${eventosMap[org.id]}" th:value="${ev.id}" th:text="${ev.nome}">
+                                <option th:each="ev : ${eventosMap[org.id]}"
+                                        th:value="${ev.id}"
+                                        th:text="${ev.nome}">
                                 </option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="conteudo">Mensagem</label>
-                            <textarea id="conteudo" name="conteudo" required rows="4" class="auth-form-input" style="resize: vertical;"></textarea>
+                            <textarea id="conteudo" name="conteudo"
+                                      required rows="4"
+                                      class="auth-form-input"
+                                      style="resize: vertical;"></textarea>
                         </div>
                         <button type="submit" class="auth-button">Enviar</button>
-                        <button type="button" class="btn-delete" th:onclick="'toggleModal(' + ${org.id} + ')'">Fechar</button>
+                        <button type="button" class="btn-delete"
+                                th:onclick="|toggleModal(${org.id})|">
+                            Fechar
+                        </button>
                     </form>
                 </div>
             </td>

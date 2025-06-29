@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:sec="https://www.thymeleaf.org/extras/spring-security" layout:decorate="~{template}">
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{template}">
 <head>
     <meta charset="UTF-8"/>
     <title th:text="'Detalhes — ' + ${evento.nome}">Detalhes do Evento</title>
@@ -32,7 +36,7 @@
                 <h3 th:text="${ingresso.tipo}">Tipo</h3>
                 <p>Preço: R$ <span th:text="${ingresso.preco}">0.00</span></p>
                 <p>Disponível: <span th:text="${ingresso.quantidadeRestante}">0</span></p>
-                <div sec:authorize="hasAuthority('COMUM')">
+                <div sec:authorize="hasRole('COMUM')">
                     <form th:action="@{/usuario/inscricao}" method="post">
                         <input type="hidden" name="ingressoId" th:value="${ingresso.id}"/>
                         <label>
@@ -46,7 +50,7 @@
                         <button type="submit" class="add-button">Comprar</button>
                     </form>
                 </div>
-                <div sec:authorize="isAuthenticated() and !hasAuthority('COMUM')">
+                <div sec:authorize="isAuthenticated() and !hasRole('COMUM')">
                     <button class="add-button" disabled>
                         Somente usuários COMUM podem comprar
                     </button>
@@ -62,3 +66,4 @@
 </main>
 </body>
 </html>
+```
