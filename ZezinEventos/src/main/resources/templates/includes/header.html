@@ -1,36 +1,40 @@
-<header class="header">
-    <a href="/" class="logo">Zezin Eventos +</a>
-
+<!-- src/main/resources/templates/includes/header.html -->
+<header xmlns:th="http://www.thymeleaf.org"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+        class="header">
+    <a th:href="@{/}" class="logo">Zezin Eventos +</a>
     <nav class="nav-wrapper">
-        
-        <span th:if="${not #authorization.expression('isAuthenticated()') or #authorization.expression('hasAuthority(''COMUM'')')}">
-            <a href="/" class="nav-link">Home</a>
-            <a href="/eventos" class="nav-link">Eventos</a>
-        </span>
-
-        <span th:if="${#authorization.expression('hasAuthority(''COMUM'')')}">
-            <a href="/usuario/meusIngressos" class="nav-link">Meus Ingressos</a>
-        </span>
-
-        <span th:if="${#authorization.expression('hasAuthority(''ORGANIZADOR'')')}">
-            <a href="/organizador/meusEventos" class="nav-link">Meus Eventos</a>
-        </span>
-
-        <span th:if="${#authorization.expression('hasAuthority(''ADMIN'')')}">
-            <a href="/admin/dashboard" class="nav-link">Dashboard</a>
-            <a href="/admin/eventos" class="nav-link">Todos Eventos</a>
-            <a href="/admin/organizadores" class="nav-link">Organizadores</a>
-            <a href="/admin/usuariosComuns" class="nav-link">Usuários</a>
+        <a th:href="@{/}"
+           sec:authorize="hasRole('COMUM') or isAnonymous()"
+           class="nav-link">Home</a>
+        <a th:href="@{/eventos}"
+           sec:authorize="hasRole('COMUM') or isAnonymous()"
+           class="nav-link">Eventos</a>
+        <a th:href="@{/usuario/meusIngressos}"
+           sec:authorize="hasRole('COMUM')"
+           class="nav-link">Meus Ingressos</a>
+        <a th:href="@{/organizador/meusEventos}"
+           sec:authorize="hasRole('ORGANIZADOR')"
+           class="nav-link">Meus Eventos</a>
+        <span sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/admin/dashboard}"       class="nav-link">Dashboard</a>
+            <a th:href="@{/admin/eventos}"        class="nav-link">Todos Eventos</a>
+            <a th:href="@{/admin/organizadores}"  class="nav-link">Organizadores</a>
+            <a th:href="@{/admin/usuariosComuns}" class="nav-link">Usuários</a>
         </span>
     </nav>
-
-    <div>
-        <a th:if="${not #authorization.expression('isAuthenticated()')}" href="/login" class="login-button">Login</a>
-
-        <a th:if="${#authorization.expression('hasAuthority(''COMUM'')')}" href="/usuario/perfilComum" class="login-button">Perfil</a>
-
-        <a th:if="${#authorization.expression('hasAuthority(''ORGANIZADOR'')')}" href="/organizador/perfil" class="login-button">Perfil</a>
-
-        <a th:if="${#authorization.expression('hasAuthority(''ADMIN'')')}" href="/logout" class="login-button">Logout</a>
+    <div class="login-area">
+        <a th:href="@{/login}"
+           sec:authorize="isAnonymous()"
+           class="login-button">Login</a>
+        <a th:href="@{/usuario/perfilComum}"
+           sec:authorize="hasRole('COMUM')"
+           class="login-button">Perfil</a>
+        <a th:href="@{/organizador/perfil}"
+           sec:authorize="hasRole('ORGANIZADOR')"
+           class="login-button">Perfil</a>
+        <a th:href="@{/logout}"
+           sec:authorize="hasRole('ADMIN')"
+           class="login-button">Logout</a>
     </div>
 </header>
